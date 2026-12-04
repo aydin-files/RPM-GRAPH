@@ -62,5 +62,19 @@
     </section>
     <footer id="footer">The browser plots recorded encoder data. Use your regular Driver Station controls to run the robot.</footer>
   </main>
+  <section id="robot-live" hidden aria-label="Live Control Hub graph">
+    <p>Connect to the Control Hub Wi-Fi and start HD Hex LT Bench Test.
+      <a href="http://192.168.43.1:8765/rpm/" target="_blank" rel="noopener">Open graph in its own tab</a>
+      · <a href="?demo">View demo</a></p>
+    <iframe title="Live motor RPM from the Control Hub" style="width:100%;height:85vh;border:0"></iframe>
+  </section>
+  <script>
+    if (location.hostname !== "192.168.43.1" && !new URLSearchParams(location.search).has("demo")) {
+      const live = document.getElementById("robot-live");
+      document.querySelector("main").style.display = "none";
+      live.hidden = false;
+      live.querySelector("iframe").src = "http://192.168.43.1:8765/rpm/";
+    }
+  </script>
 </body>
 </html>
