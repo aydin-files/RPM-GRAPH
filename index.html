@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Graph and compare motor RPM from FTC encoders.">
+  <title>Drivetrain RPM</title>
+  <link rel="stylesheet" href="Rpm.css">
+  <script src="Rpm.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="subtitle">FTC · REV encoder telemetry</p>
+        <h1>Drivetrain RPM</h1>
+      </div>
+    </header>
+
+    <section class="layout" aria-label="RPM dashboard">
+      <article class="panel chart-panel">
+        <div class="chart-header">
+          <div>
+            <h2>Speed over time</h2>
+            <p id="status" class="status" role="status" data-state="demo">Demo · simulated run</p>
+          </div>
+          <div class="chart-actions">
+            <div class="download-buttons">
+              <button id="csv" type="button" aria-describedby="csv-help" disabled>Download graph CSV</button>
+              <button id="csv-all" type="button" hidden>All ports CSV</button>
+            </div>
+            <span id="csv-help">Time and RPM for the motors shown.</span>
+          </div>
+        </div>
+        <div class="legend" aria-label="Graph legend">
+          <span id="motor-key" class="motor">Encoder A</span>
+          <span id="output-key" class="output">Encoder B</span>
+          <span id="rated-key" class="reference">Rated speed (no load)</span>
+        </div>
+        <canvas id="chart" role="img" aria-label="Encoder speed over time">
+          RPM chart. Use the readings below or download the data as CSV.
+        </canvas>
+      </article>
+
+      <aside class="panel settings" id="port-settings" aria-labelledby="ports-title">
+        <h2 id="ports-title">Encoder ports</h2>
+        <p>Pick one motor. Add a second only if you want to compare speeds.</p>
+        <label class="port-control" for="port-a">Motor to graph</label>
+        <select id="port-a" disabled></select>
+        <label class="port-control" for="port-b">Compare with (optional)</label>
+        <select id="port-b" disabled></select>
+        <label class="check-option"><input id="signed" type="checkbox"> Show direction (signed RPM)</label>
+        <p id="port-note"></p>
+      </aside>
+
+      <dl id="summary" class="summary" aria-label="RPM readings">
+        <div class="panel"><dt id="motor-label">Encoder A</dt><dd><span id="motor-rpm">—</span> <small>RPM</small></dd></div>
+        <div id="comparison-reading" class="panel" hidden><dt id="output-label">Comparison motor</dt><dd><span id="output-rpm">—</span> <small>RPM</small></dd></div>
+        <div class="panel peak"><dt id="peak-label">Peak speed · A</dt><dd><span id="peak-rpm">—</span> <small>RPM</small></dd></div>
+        <div class="panel rated"><dt id="rated-label">Speed difference</dt><dd><span id="rated-rpm">—</span> <small>RPM</small></dd></div>
+      </dl>
+    </section>
+    <footer id="footer">The browser plots recorded encoder data. Use your regular Driver Station controls to run the robot.</footer>
+  </main>
+</body>
+</html>
